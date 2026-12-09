@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เรียนรู้ฮาร์ดแวร์ด้วยเทคโนโลยี AR</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; font-family: 'Sarabun', sans-serif; }
+    #scan-hint {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.8); color: #f8fafc; padding: 8px 16px;
+      border-radius: 20px; font-size: 14px; z-index: 10; pointer-events: none;
+    }
+    #info-box {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92); color: #ffffff; padding: 16px 20px;
+      border-radius: 14px; width: 88%; max-width: 440px; z-index: 10;
+      display: none; border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    #info-box h3 { margin: 0 0 6px; font-size: 18px; color: #38bdf8; }
+    #info-box p { margin: 0; font-size: 14px; line-height: 1.5; color: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div id="scan-hint">ส่องกล้องไปที่ภาพชิ้นส่วนฮาร์ดแวร์</div>
+
+  <div id="info-box">
+    <h3 id="part-title">ชื่ออุปกรณ์</h3>
+    <p id="part-desc">รายละเอียดอุปกรณ์ฮาร์ดแวร์</p>
+  </div>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets/targets.mind;"
+    color-space="sRGB"
+    renderer="colorManagement: true, physicallyCorrectLights"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item id="model-0" src="./models/cpu.glb"></a-asset-item>
+      <a-asset-item id="model-1" src="./models/motherboard.glb"></a-asset-item>
+      <a-asset-item id="model-2" src="./models/psu.glb"></a-asset-item>
+      <a-asset-item id="model-3" src="./models/ram.glb"></a-asset-item>
+      <a-asset-item id="model-4" src="./models/rtx5090.glb"></a-asset-item>
+      <a-asset-item id="model-5" src="./models/ssd.glb"></a-asset-item>
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <!-- 0: CPU -->
+    <a-entity id="target-0" mindar-image-target="targetIndex: 0">
+      <a-gltf-model src="#model-0" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+      </a-gltf-model>
+    </a-entity>
+
+    <!-- 1: Motherboard -->
+    <a-entity id="target-1" mindar-image-target="targetIndex: 1">
+      <a-gltf-model src="#model-1" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+      </a-gltf-model>
+    </a-entity>
+
+    <!-- 2: PSU -->
+    <a-entity id="target-2" mindar-image-target="targetIndex: 2">
+      <a-gltf-model src="#model-2" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+      </a-gltf-model>
+    </a-entity>
+
+    <!-- 3: RAM -->
+    <a-entity id="target-3" mindar-image-target="targetIndex: 3">
+      <a-gltf-model src="#model-3" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+      </a-gltf-model>
+    </a-entity>
+
+    <!-- 4: RTX 5090 -->
+    <a-entity id="target-4" mindar-image-target="targetIndex: 4">
+      <a-gltf-model src="#model-4" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+      </a-gltf-model>
+    </a-entity>
+
+    <!-- 5: SSD -->
+    <a-entity id="target-5" mindar-image-target="targetIndex: 5">
+      <a-gltf-model src="#model-5" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+      </a-gltf-model>
+    </a-entity>
+  </a-scene>
+
+  <script>
+    const hardwareData = [
+      {
+        title: 'หน่วยประมวลผลกลาง (CPU)',
+        desc: 'ทำหน้าที่ประมวลผลคำสั่งและควบคุมการทำงานหลักของระบบคอมพิวเตอร์'
+      },
+      {
+        title: 'เมนบอร์ด (Motherboard)',
+        desc: 'แผงวงจรหลักที่เป็นศูนย์กลางเชื่อมต่อและสื่อสารระหว่างอุปกรณ์ฮาร์ดแวร์ทั้งหมด'
+      },
+      {
+        title: 'พาวเวอร์ซัพพลาย (PSU)',
+        desc: 'ทำหน้าที่แปลงและจ่ายกระแสไฟฟ้าให้เหมาะสมกับอุปกรณ์แต่ละชิ้นภายในเครื่อง'
+      },
+      {
+        title: 'หน่วยความจำหลัก (RAM)',
+        desc: 'เก็บข้อมูลชั่วคราวที่กำลังใช้งาน ช่วยให้เปิดและสลับการทำงานหลายโปรแกรมได้ลื่นไหล'
+      },
+      {
+        title: 'การ์ดจอ (GPU - RTX 5090)',
+        desc: 'ประมวลผลกราฟิก 3 มิติ ภาพเคลื่อนไหว และงานคำนวณด้าน AI ประสิทธิภาพสูง'
+      },
+      {
+        title: 'หน่วยความจำสำรอง (SSD)',
+        desc: 'เก็บข้อมูลระบบปฏิบัติการ ไฟล์ และโปรแกรม โดยอ่านเขียนข้อมูลได้รวดเร็ว'
+      }
+    ];
+
+    const infoBox = document.getElementById('info-box');
+    const scanHint = document.getElementById('scan-hint');
+    const partTitle = document.getElementById('part-title');
+    const partDesc = document.getElementById('part-desc');
+
+    hardwareData.forEach((item, index) => {
+      const targetEl = document.getElementById(`target-${index}`);
+      if (!targetEl) return;
+
+      targetEl.addEventListener('targetFound', () => {
+        partTitle.textContent = item.title;
+        partDesc.textContent = item.desc;
+        infoBox.style.display = 'block';
+        scanHint.style.display = 'none';
+      });
+
+      targetEl.addEventListener('targetLost', () => {
+        infoBox.style.display = 'none';
+        scanHint.style.display = 'block';
+      });
+    });
+  </script>
+</body>
+</html>
