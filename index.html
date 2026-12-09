@@ -7,7 +7,7 @@
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
   <style>
-    body { margin: 0; overflow: hidden; font-family: 'Sarabun', sans-serif; }
+    body { margin: 0; overflow: hidden; font-family: 'Sarabun', sans-serif; touch-action: none; }
     #scan-hint {
       position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
       background: rgba(15, 23, 42, 0.8); color: #f8fafc; padding: 8px 16px;
@@ -23,6 +23,46 @@
     #info-box h3 { margin: 0 0 6px; font-size: 18px; color: #38bdf8; }
     #info-box p { margin: 0; font-size: 14px; line-height: 1.5; color: #e2e8f0; }
   </style>
+  <script>
+    AFRAME.registerComponent('drag-rotate', {
+      schema: { speed: { default: 0.6 } },
+      init: function () {
+        this.dragging = false;
+        this.prevX = 0;
+        this.prevY = 0;
+
+        const onStart = (e) => {
+          this.dragging = true;
+          const p = e.touches ? e.touches[0] : e;
+          this.prevX = p.clientX;
+          this.prevY = p.clientY;
+        };
+
+        const onMove = (e) => {
+          if (!this.dragging) return;
+          const p = e.touches ? e.touches[0] : e;
+          const dx = p.clientX - this.prevX;
+          const dy = p.clientY - this.prevY;
+          this.prevX = p.clientX;
+          this.prevY = p.clientY;
+
+          this.el.object3D.rotation.y += dx * this.data.speed * 0.01;
+          this.el.object3D.rotation.x += dy * this.data.speed * 0.01;
+        };
+
+        const onEnd = () => {
+          this.dragging = false;
+        };
+
+        window.addEventListener('mousedown', onStart);
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onEnd);
+        window.addEventListener('touchstart', onStart, { passive: true });
+        window.addEventListener('touchmove', onMove, { passive: true });
+        window.addEventListener('touchend', onEnd);
+      }
+    });
+  </script>
 </head>
 <body>
   <div id="scan-hint">ส่องกล้องไปที่ภาพชิ้นส่วนฮาร์ดแวร์</div>
@@ -52,43 +92,37 @@
 
     <!-- 0: CPU -->
     <a-entity id="target-0" mindar-image-target="targetIndex: 0">
-      <a-gltf-model src="#model-0" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0"
-        animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+      <a-gltf-model src="#model-0" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0" drag-rotate>
       </a-gltf-model>
     </a-entity>
 
-    <!-- 1: Motherboard -->
+    <!-- 1: Motherboard (ลดขนาดจากใหญ่เกิน) -->
     <a-entity id="target-1" mindar-image-target="targetIndex: 1">
-      <a-gltf-model src="#model-1" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0"
-        animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+      <a-gltf-model src="#model-1" position="0 0 0" scale="0.08 0.08 0.08" rotation="0 0 0" drag-rotate>
       </a-gltf-model>
     </a-entity>
 
-    <!-- 2: PSU -->
+    <!-- 2: PSU (เพิ่มขนาดจากเล็กเกิน) -->
     <a-entity id="target-2" mindar-image-target="targetIndex: 2">
-      <a-gltf-model src="#model-2" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0"
-        animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+      <a-gltf-model src="#model-2" position="0 0 0" scale="1.8 1.8 1.8" rotation="0 0 0" drag-rotate>
       </a-gltf-model>
     </a-entity>
 
     <!-- 3: RAM -->
     <a-entity id="target-3" mindar-image-target="targetIndex: 3">
-      <a-gltf-model src="#model-3" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0"
-        animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+      <a-gltf-model src="#model-3" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0" drag-rotate>
       </a-gltf-model>
     </a-entity>
 
     <!-- 4: RTX 5090 -->
     <a-entity id="target-4" mindar-image-target="targetIndex: 4">
-      <a-gltf-model src="#model-4" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0"
-        animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+      <a-gltf-model src="#model-4" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0" drag-rotate>
       </a-gltf-model>
     </a-entity>
 
     <!-- 5: SSD -->
     <a-entity id="target-5" mindar-image-target="targetIndex: 5">
-      <a-gltf-model src="#model-5" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0"
-        animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+      <a-gltf-model src="#model-5" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0" drag-rotate>
       </a-gltf-model>
     </a-entity>
   </a-scene>
