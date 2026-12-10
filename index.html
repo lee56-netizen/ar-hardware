@@ -100,35 +100,35 @@
       </a-gltf-model>
     </a-entity>
 
-    <!-- 1: Motherboard (ขยายขึ้นจากเดิม) -->
+    <!-- 1: Motherboard -->
     <a-entity id="target-1" mindar-image-target="targetIndex: 1">
       <a-gltf-model src="#model-1" position="0 0 0.08" scale="0.22 0.22 0.22" rotation="0 0 0" drag-rotate>
       </a-gltf-model>
     </a-entity>
 
-    <!-- 2: PSU (ขยายขึ้นจากเดิม) -->
+    <!-- 2: PSU (เพิ่มขนาดให้ใหญ่ขึ้นจากเดิม) -->
     <a-entity id="target-2" mindar-image-target="targetIndex: 2">
-      <a-gltf-model src="#model-2" position="0 0 0.08" scale="2.6 2.6 2.6" rotation="0 0 0" drag-rotate>
+      <a-gltf-model src="#model-2" position="0 0 0.08" scale="6.5 6.5 6.5" rotation="0 0 0" drag-rotate>
       </a-gltf-model>
     </a-entity>
 
-    <!-- 3: RAM (ขยายขึ้นจากเดิม) -->
+    <!-- 3: RAM -->
     <a-entity id="target-3" mindar-image-target="targetIndex: 3">
       <a-gltf-model src="#model-3" position="0 0 0.08" scale="0.75 0.75 0.75" rotation="0 0 0" drag-rotate>
       </a-gltf-model>
     </a-entity>
 
-    <!-- 4: RTX 5090 (จัดศูนย์กลางใหม่ให้ไม่หลุดไปด้านข้างและขยับแล้วไม่หาย) -->
+    <!-- 4: RTX 5090 (ลดขนาดและดึงเข้ากลางหน้าจอ) -->
     <a-entity id="target-4" mindar-image-target="targetIndex: 4">
-      <a-entity position="0 0 0.08" drag-rotate>
-        <a-gltf-model src="#model-4" position="0 0 0" scale="0.25 0.25 0.25" rotation="0 0 0">
+      <a-entity position="0 -0.1 0.08" drag-rotate>
+        <a-gltf-model src="#model-4" position="0 0 0" scale="0.06 0.06 0.06" rotation="0 0 0">
         </a-gltf-model>
       </a-entity>
     </a-entity>
 
-    <!-- 5: SSD (ขยายขึ้นจากเดิม) -->
+    <!-- 5: SSD (ลดขนาดลงเล็กน้อยจากเดิม) -->
     <a-entity id="target-5" mindar-image-target="targetIndex: 5">
-      <a-gltf-model src="#model-5" position="0 0 0.08" scale="0.75 0.75 0.75" rotation="0 0 0" drag-rotate>
+      <a-gltf-model src="#model-5" position="0 0 0.08" scale="0.45 0.45 0.45" rotation="0 0 0" drag-rotate>
       </a-gltf-model>
     </a-entity>
   </a-scene>
