@@ -2,12 +2,16 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>เรียนรู้ฮาร์ดแวร์ด้วยเทคโนโลยี AR</title>
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
   <style>
     body { margin: 0; overflow: hidden; font-family: 'Sarabun', sans-serif; touch-action: none; }
+    .a-enter-vr, .a-enter-ar, .a-orientation-modal, .a-dialog {
+      display: none !important;
+      visibility: hidden !important;
+    }
     #scan-hint {
       position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
       background: rgba(15, 23, 42, 0.8); color: #f8fafc; padding: 8px 16px;
@@ -73,7 +77,7 @@
   </div>
 
   <a-scene
-    mindar-image="imageTargetSrc: ./targets/targets.mind;"
+    mindar-image="imageTargetSrc: ./targets/targets.mind; filterMinCF: 0.001; filterBeta: 0.01; warmupTolerance: 5; missTolerance: 5;"
     color-space="sRGB"
     renderer="colorManagement: true, physicallyCorrectLights"
     vr-mode-ui="enabled: false"
@@ -92,37 +96,39 @@
 
     <!-- 0: CPU -->
     <a-entity id="target-0" mindar-image-target="targetIndex: 0">
-      <a-gltf-model src="#model-0" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0" drag-rotate>
+      <a-gltf-model src="#model-0" position="0 0 0.08" scale="0.5 0.5 0.5" rotation="0 0 0" drag-rotate>
       </a-gltf-model>
     </a-entity>
 
-    <!-- 1: Motherboard (ลดขนาดจากใหญ่เกิน) -->
+    <!-- 1: Motherboard (ขยายขึ้นจากเดิม) -->
     <a-entity id="target-1" mindar-image-target="targetIndex: 1">
-      <a-gltf-model src="#model-1" position="0 0 0" scale="0.08 0.08 0.08" rotation="0 0 0" drag-rotate>
+      <a-gltf-model src="#model-1" position="0 0 0.08" scale="0.22 0.22 0.22" rotation="0 0 0" drag-rotate>
       </a-gltf-model>
     </a-entity>
 
-    <!-- 2: PSU (เพิ่มขนาดจากเล็กเกิน) -->
+    <!-- 2: PSU (ขยายขึ้นจากเดิม) -->
     <a-entity id="target-2" mindar-image-target="targetIndex: 2">
-      <a-gltf-model src="#model-2" position="0 0 0" scale="1.8 1.8 1.8" rotation="0 0 0" drag-rotate>
+      <a-gltf-model src="#model-2" position="0 0 0.08" scale="2.6 2.6 2.6" rotation="0 0 0" drag-rotate>
       </a-gltf-model>
     </a-entity>
 
-    <!-- 3: RAM -->
+    <!-- 3: RAM (ขยายขึ้นจากเดิม) -->
     <a-entity id="target-3" mindar-image-target="targetIndex: 3">
-      <a-gltf-model src="#model-3" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0" drag-rotate>
+      <a-gltf-model src="#model-3" position="0 0 0.08" scale="0.75 0.75 0.75" rotation="0 0 0" drag-rotate>
       </a-gltf-model>
     </a-entity>
 
-    <!-- 4: RTX 5090 -->
+    <!-- 4: RTX 5090 (จัดศูนย์กลางใหม่ให้ไม่หลุดไปด้านข้างและขยับแล้วไม่หาย) -->
     <a-entity id="target-4" mindar-image-target="targetIndex: 4">
-      <a-gltf-model src="#model-4" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0" drag-rotate>
-      </a-gltf-model>
+      <a-entity position="0 0 0.08" drag-rotate>
+        <a-gltf-model src="#model-4" position="0 0 0" scale="0.25 0.25 0.25" rotation="0 0 0">
+        </a-gltf-model>
+      </a-entity>
     </a-entity>
 
-    <!-- 5: SSD -->
+    <!-- 5: SSD (ขยายขึ้นจากเดิม) -->
     <a-entity id="target-5" mindar-image-target="targetIndex: 5">
-      <a-gltf-model src="#model-5" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0" drag-rotate>
+      <a-gltf-model src="#model-5" position="0 0 0.08" scale="0.75 0.75 0.75" rotation="0 0 0" drag-rotate>
       </a-gltf-model>
     </a-entity>
   </a-scene>
