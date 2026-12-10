@@ -16,6 +16,13 @@
       position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
       background: rgba(15, 23, 42, 0.8); color: #f8fafc; padding: 8px 16px;
       border-radius: 20px; font-size: 14px; z-index: 10; pointer-events: none;
+      white-space: nowrap;
+    }
+    #hold-btn {
+      position: fixed; top: 56px; right: 16px;
+      background: rgba(239, 68, 68, 0.9); color: #ffffff; border: none;
+      padding: 7px 14px; border-radius: 18px; font-size: 13px; font-weight: bold;
+      z-index: 15; display: none; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
     #info-box {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
@@ -29,7 +36,10 @@
   </style>
   <script>
     AFRAME.registerComponent('drag-rotate', {
-      schema: { speed: { default: 0.6 } },
+      schema: {
+        speed: { default: 0.65 },
+        tiltLimit: { default: 0.6 }
+      },
       init: function () {
         this.dragging = false;
         this.prevX = 0;
@@ -50,8 +60,13 @@
           this.prevX = p.clientX;
           this.prevY = p.clientY;
 
+          // หมุนรอบแกน Y แบบ 360 องศา และจำกัดการเอียงแกน X ไม่ให้เหวี่ยงเหมือนลูกโลก
           this.el.object3D.rotation.y += dx * this.data.speed * 0.01;
-          this.el.object3D.rotation.x += dy * this.data.speed * 0.01;
+          const nextX = this.el.object3D.rotation.x + dy * this.data.speed * 0.006;
+          this.el.object3D.rotation.x = Math.max(
+            -this.data.tiltLimit,
+            Math.min(this.data.tiltLimit, nextX)
+          );
         };
 
         const onEnd = () => {
@@ -70,6 +85,7 @@
 </head>
 <body>
   <div id="scan-hint">ส่องกล้องไปที่ภาพชิ้นส่วนฮาร์ดแวร์</div>
+  <button id="hold-btn" type="button">ซ่อนโมเดล SSD</button>
 
   <div id="info-box">
     <h3 id="part-title">ชื่ออุปกรณ์</h3>
@@ -77,7 +93,7 @@
   </div>
 
   <a-scene
-    mindar-image="imageTargetSrc: ./targets/targets.mind; filterMinCF: 0.001; filterBeta: 0.01; warmupTolerance: 5; missTolerance: 5;"
+    mindar-image="imageTargetSrc: ./targets/targets.mind; filterMinCF: 0.001; filterBeta: 0.01; warmupTolerance: 3; missTolerance: 15;"
     color-space="sRGB"
     renderer="colorManagement: true, physicallyCorrectLights"
     vr-mode-ui="enabled: false"
@@ -100,13 +116,13 @@
       </a-gltf-model>
     </a-entity>
 
-    <!-- 1: Motherboard -->
+    <!-- 1: Motherboard (ลดขนาดลงอีกนิด) -->
     <a-entity id="target-1" mindar-image-target="targetIndex: 1">
-      <a-gltf-model src="#model-1" position="0 0 0.08" scale="0.22 0.22 0.22" rotation="0 0 0" drag-rotate>
+      <a-gltf-model src="#model-1" position="0 0 0.08" scale="0.15 0.15 0.15" rotation="0 0 0" drag-rotate>
       </a-gltf-model>
     </a-entity>
 
-    <!-- 2: PSU (เพิ่มขนาดให้ใหญ่ขึ้นจากเดิม) -->
+    <!-- 2: PSU -->
     <a-entity id="target-2" mindar-image-target="targetIndex: 2">
       <a-gltf-model src="#model-2" position="0 0 0.08" scale="6.5 6.5 6.5" rotation="0 0 0" drag-rotate>
       </a-gltf-model>
@@ -118,18 +134,20 @@
       </a-gltf-model>
     </a-entity>
 
-    <!-- 4: RTX 5090 (ลดขนาดและดึงเข้ากลางหน้าจอ) -->
+    <!-- 4: RTX 5090 (ลดขนาดลงอีก + จัดจุดหมุนให้อยู่ตรงกลางตัวการ์ดจอ) -->
     <a-entity id="target-4" mindar-image-target="targetIndex: 4">
-      <a-entity position="0 -0.1 0.08" drag-rotate>
-        <a-gltf-model src="#model-4" position="0 0 0" scale="0.06 0.06 0.06" rotation="0 0 0">
+      <a-entity id="rtx-pivot" position="0 -0.05 0.08" drag-rotate>
+        <a-gltf-model src="#model-4" position="0.08 0 0" scale="0.035 0.035 0.035" rotation="0 0 0">
         </a-gltf-model>
       </a-entity>
     </a-entity>
 
-    <!-- 5: SSD (ลดขนาดลงเล็กน้อยจากเดิม) -->
+    <!-- 5: SSD (ลดขนาดลงอีกนิด + ค้างโมเดลไว้เมื่อขยับกล้องหลุดเป้าหมาย) -->
     <a-entity id="target-5" mindar-image-target="targetIndex: 5">
-      <a-gltf-model src="#model-5" position="0 0 0.08" scale="0.45 0.45 0.45" rotation="0 0 0" drag-rotate>
-      </a-gltf-model>
+      <a-entity id="ssd-container" position="0 0 0.08">
+        <a-gltf-model id="ssd-model" src="#model-5" position="0 0 0" scale="0.3 0.3 0.3" rotation="0 0 0" drag-rotate>
+        </a-gltf-model>
+      </a-entity>
     </a-entity>
   </a-scene>
 
@@ -165,21 +183,76 @@
     const scanHint = document.getElementById('scan-hint');
     const partTitle = document.getElementById('part-title');
     const partDesc = document.getElementById('part-desc');
+    const holdBtn = document.getElementById('hold-btn');
+    const ssdContainer = document.getElementById('ssd-container');
+
+    let isSsdPinned = false;
+    let activeTargetIndex = null;
+
+    function showHardwareInfo(index) {
+      const item = hardwareData[index];
+      if (!item) return;
+      activeTargetIndex = index;
+      partTitle.textContent = item.title;
+      partDesc.textContent = item.desc;
+      infoBox.style.display = 'block';
+      scanHint.style.display = 'none';
+    }
+
+    function hideHardwareInfo() {
+      infoBox.style.display = 'none';
+      scanHint.style.display = 'block';
+      activeTargetIndex = null;
+    }
+
+    // ปุ่มซ่อนโมเดล SSD เมื่อเปิดโหมดค้างหน้าจอไว้
+    holdBtn.addEventListener('click', () => {
+      isSsdPinned = false;
+      holdBtn.style.display = 'none';
+      ssdContainer.setAttribute('visible', 'false');
+      const target5 = document.getElementById('target-5');
+      if (target5 && target5.object3D) {
+        target5.parentEl.sceneEl.el.appendChild(ssdContainer);
+        ssdContainer.setAttribute('position', '0 0 -1.5');
+      }
+      hideHardwareInfo();
+    });
 
     hardwareData.forEach((item, index) => {
       const targetEl = document.getElementById(`target-${index}`);
       if (!targetEl) return;
 
       targetEl.addEventListener('targetFound', () => {
-        partTitle.textContent = item.title;
-        partDesc.textContent = item.desc;
-        infoBox.style.display = 'block';
-        scanHint.style.display = 'none';
+        if (index === 5) {
+          isSsdPinned = true;
+          holdBtn.style.display = 'block';
+          ssdContainer.setAttribute('visible', 'true');
+          targetEl.object3D.add(ssdContainer.object3D);
+          ssdContainer.setAttribute('position', '0 0 0.08');
+        }
+        showHardwareInfo(index);
       });
 
       targetEl.addEventListener('targetLost', () => {
-        infoBox.style.display = 'none';
-        scanHint.style.display = 'block';
+        if (index === 5 && isSsdPinned) {
+          // ตรึง SSD ไว้หน้ากล้องชั่วคราวเมื่อขยับแล้วหลุดโฟกัส
+          const sceneEl = document.querySelector('a-scene');
+          const cameraEl = document.querySelector('a-camera');
+          if (sceneEl && cameraEl) {
+            sceneEl.object3D.add(ssdContainer.object3D);
+            const camPos = new THREE.Vector3();
+            const camDir = new THREE.Vector3();
+            cameraEl.object3D.getWorldPosition(camPos);
+            cameraEl.object3D.getWorldDirection(camDir);
+            const holdPos = camPos.clone().add(camDir.multiplyScalar(1.4));
+            ssdContainer.object3D.position.copy(holdPos);
+          }
+          showHardwareInfo(5);
+          return;
+        }
+        if (activeTargetIndex === index) {
+          hideHardwareInfo();
+        }
       });
     });
   </script>
