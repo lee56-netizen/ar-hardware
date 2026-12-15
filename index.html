@@ -23,10 +23,10 @@
       visibility: hidden !important;
     }
     #scan-hint {
-      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.8); color: #f8fafc; padding: 8px 16px;
-      border-radius: 20px; font-size: 14px; z-index: 10; pointer-events: none;
-      white-space: nowrap;
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.85); color: #f8fafc; padding: 8px 14px;
+      border-radius: 20px; font-size: 13px; z-index: 10; pointer-events: none;
+      max-width: 92%; text-align: center; line-height: 1.4;
     }
     #info-box {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
@@ -93,7 +93,7 @@
   </script>
 </head>
 <body>
-  <div id="scan-hint">ส่องกล้องไปที่ภาพชิ้นส่วนฮาร์ดแวร์</div>
+  <div id="scan-hint">ส่องกล้องไปที่ภาพชิ้นส่วนฮาร์ดแวร์ • หมายเหตุ: ใช้นิ้วลากหมุนดูโมเดลได้ทุกมุม</div>
 
   <div id="info-box">
     <h3 id="part-title">ชื่ออุปกรณ์</h3>
@@ -122,24 +122,24 @@
 
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
-    <!-- 0: PC Case -->
+    <!-- 0: PC Case (ขยายให้ใหญ่ขึ้น) -->
     <a-entity id="target-0" mindar-image-target="targetIndex: 0">
       <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-0" position="0 0 0" scale="0.3 0.3 0.3" rotation="0 0 0"></a-gltf-model>
+        <a-gltf-model src="#model-0" position="0 0 0" scale="1.1 1.1 1.1" rotation="0 0 0"></a-gltf-model>
       </a-entity>
     </a-entity>
 
-    <!-- 1: CPU Cooler -->
+    <!-- 1: CPU Cooler (ลดขนาดลงให้พอดี) -->
     <a-entity id="target-1" mindar-image-target="targetIndex: 1">
       <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-1" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0"></a-gltf-model>
+        <a-gltf-model src="#model-1" position="0 0 0" scale="0.12 0.12 0.12" rotation="0 0 0"></a-gltf-model>
       </a-entity>
     </a-entity>
 
-    <!-- 2: Case Fan -->
+    <!-- 2: Case Fan (ลดขนาดลงให้พอดี) -->
     <a-entity id="target-2" mindar-image-target="targetIndex: 2">
       <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-2" position="0 0 0" scale="0.5 0.5 0.5" rotation="0 0 0"></a-gltf-model>
+        <a-gltf-model src="#model-2" position="0 0 0" scale="0.15 0.15 0.15" rotation="0 0 0"></a-gltf-model>
       </a-entity>
     </a-entity>
 
@@ -150,10 +150,10 @@
       </a-entity>
     </a-entity>
 
-    <!-- 4: RAM -->
+    <!-- 4: RAM (ปรับตำแหน่งจุดหมุนและขนาดไม่ให้เหวี่ยงเป็นลูกโลก) -->
     <a-entity id="target-4" mindar-image-target="targetIndex: 4">
       <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-4" position="0 0 0" scale="0.75 0.75 0.75" rotation="0 0 0"></a-gltf-model>
+        <a-gltf-model src="#model-4" position="0 -0.05 0" scale="0.45 0.45 0.45" rotation="0 0 0"></a-gltf-model>
       </a-entity>
     </a-entity>
 
