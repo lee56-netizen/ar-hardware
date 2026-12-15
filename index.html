@@ -108,61 +108,113 @@
     device-orientation-permission-ui="enabled: false">
 
     <a-assets>
-      <a-asset-item id="model-0" src="./models/cpu.glb"></a-asset-item>
-      <a-asset-item id="model-1" src="./models/motherboard.glb"></a-asset-item>
-      <a-asset-item id="model-2" src="./models/psu.glb"></a-asset-item>
-      <a-asset-item id="model-3" src="./models/ram.glb"></a-asset-item>
-      <a-asset-item id="model-4" src="./models/rtx5090.glb"></a-asset-item>
-      <a-asset-item id="model-5" src="./models/ssd.glb"></a-asset-item>
+      <a-asset-item id="model-0" src="./models/pc_case.glb"></a-asset-item>
+      <a-asset-item id="model-1" src="./models/cpu_cooler.glb"></a-asset-item>
+      <a-asset-item id="model-2" src="./models/case_fan.glb"></a-asset-item>
+      <a-asset-item id="model-3" src="./models/hdd.glb"></a-asset-item>
+      <a-asset-item id="model-4" src="./models/ram.glb"></a-asset-item>
+      <a-asset-item id="model-5" src="./models/cpu.glb"></a-asset-item>
+      <a-asset-item id="model-6" src="./models/motherboard.glb"></a-asset-item>
+      <a-asset-item id="model-7" src="./models/psu.glb"></a-asset-item>
+      <a-asset-item id="model-8" src="./models/rtx5090.glb"></a-asset-item>
+      <a-asset-item id="model-9" src="./models/ssd.glb"></a-asset-item>
     </a-assets>
 
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
-    <!-- 0: CPU -->
+    <!-- 0: PC Case -->
     <a-entity id="target-0" mindar-image-target="targetIndex: 0">
       <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-0" position="0 0 0" scale="0.5 0.5 0.5" rotation="0 0 0"></a-gltf-model>
+        <a-gltf-model src="#model-0" position="0 0 0" scale="0.3 0.3 0.3" rotation="0 0 0"></a-gltf-model>
       </a-entity>
     </a-entity>
 
-    <!-- 1: Motherboard -->
+    <!-- 1: CPU Cooler -->
     <a-entity id="target-1" mindar-image-target="targetIndex: 1">
       <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-1" position="0 0 0" scale="0.15 0.15 0.15" rotation="0 0 0"></a-gltf-model>
+        <a-gltf-model src="#model-1" position="0 0 0" scale="0.4 0.4 0.4" rotation="0 0 0"></a-gltf-model>
       </a-entity>
     </a-entity>
 
-    <!-- 2: PSU -->
+    <!-- 2: Case Fan -->
     <a-entity id="target-2" mindar-image-target="targetIndex: 2">
       <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-2" position="0 0 0" scale="6.5 6.5 6.5" rotation="0 0 0"></a-gltf-model>
+        <a-gltf-model src="#model-2" position="0 0 0" scale="0.5 0.5 0.5" rotation="0 0 0"></a-gltf-model>
       </a-entity>
     </a-entity>
 
-    <!-- 3: RAM -->
+    <!-- 3: HDD -->
     <a-entity id="target-3" mindar-image-target="targetIndex: 3">
       <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-3" position="0 0 0" scale="0.75 0.75 0.75" rotation="0 0 0"></a-gltf-model>
+        <a-gltf-model src="#model-3" position="0 0 0" scale="0.5 0.5 0.5" rotation="0 0 0"></a-gltf-model>
       </a-entity>
     </a-entity>
 
-    <!-- 4: RTX 5090 -->
+    <!-- 4: RAM -->
     <a-entity id="target-4" mindar-image-target="targetIndex: 4">
       <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-4" position="0 -0.05 0" scale="0.035 0.035 0.035" rotation="0 0 0"></a-gltf-model>
+        <a-gltf-model src="#model-4" position="0 0 0" scale="0.75 0.75 0.75" rotation="0 0 0"></a-gltf-model>
       </a-entity>
     </a-entity>
 
-    <!-- 5: SSD -->
+    <!-- 5: CPU -->
     <a-entity id="target-5" mindar-image-target="targetIndex: 5">
       <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-5" position="0 0 0" scale="0.3 0.3 0.3" rotation="0 0 0"></a-gltf-model>
+        <a-gltf-model src="#model-5" position="0 0 0" scale="0.5 0.5 0.5" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+    </a-entity>
+
+    <!-- 6: Motherboard -->
+    <a-entity id="target-6" mindar-image-target="targetIndex: 6">
+      <a-entity position="0 0 0.08" free-rotate>
+        <a-gltf-model src="#model-6" position="0 0 0" scale="0.15 0.15 0.15" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+    </a-entity>
+
+    <!-- 7: PSU -->
+    <a-entity id="target-7" mindar-image-target="targetIndex: 7">
+      <a-entity position="0 0 0.08" free-rotate>
+        <a-gltf-model src="#model-7" position="0 0 0" scale="6.5 6.5 6.5" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+    </a-entity>
+
+    <!-- 8: RTX 5090 -->
+    <a-entity id="target-8" mindar-image-target="targetIndex: 8">
+      <a-entity position="0 0 0.08" free-rotate>
+        <a-gltf-model src="#model-8" position="0 -0.05 0" scale="0.035 0.035 0.035" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+    </a-entity>
+
+    <!-- 9: SSD -->
+    <a-entity id="target-9" mindar-image-target="targetIndex: 9">
+      <a-entity position="0 0 0.08" free-rotate>
+        <a-gltf-model src="#model-9" position="0 0 0" scale="0.3 0.3 0.3" rotation="0 0 0"></a-gltf-model>
       </a-entity>
     </a-entity>
   </a-scene>
 
   <script>
     const hardwareData = [
+      {
+        title: 'เคสคอมพิวเตอร์ (PC Case)',
+        desc: 'โครงสร้างตัวเครื่องที่ช่วยปกป้องและจัดระเบียบการติดตั้งอุปกรณ์ฮาร์ดแวร์ภายใน'
+      },
+      {
+        title: 'ชุดระบายความร้อนซีพียู (CPU Cooler)',
+        desc: 'ช่วยถ่ายเทความร้อนออกจากซีพียูเพื่อรักษาอุณหภูมิให้ทำงานได้อย่างเสถียร'
+      },
+      {
+        title: 'พัดลมเคส (Case Fan)',
+        desc: 'ช่วยหมุนเวียนอากาศ ดึงลมเย็นเข้าและระบายลมร้อนออกจากตัวเครื่อง'
+      },
+      {
+        title: 'ฮาร์ดดิสก์ (HDD)',
+        desc: 'สื่อบันทึกข้อมูลความจุสูงแบบจานแม่เหล็ก เหมาะสำหรับเก็บไฟล์และข้อมูลขนาดใหญ่'
+      },
+      {
+        title: 'หน่วยความจำหลัก (RAM)',
+        desc: 'เก็บข้อมูลชั่วคราวที่กำลังใช้งาน ช่วยให้เปิดและสลับการทำงานหลายโปรแกรมได้ลื่นไหล'
+      },
       {
         title: 'หน่วยประมวลผลกลาง (CPU)',
         desc: 'ทำหน้าที่ประมวลผลคำสั่งและควบคุมการทำงานหลักของระบบคอมพิวเตอร์'
@@ -174,10 +226,6 @@
       {
         title: 'พาวเวอร์ซัพพลาย (PSU)',
         desc: 'ทำหน้าที่แปลงและจ่ายกระแสไฟฟ้าให้เหมาะสมกับอุปกรณ์แต่ละชิ้นภายในเครื่อง'
-      },
-      {
-        title: 'หน่วยความจำหลัก (RAM)',
-        desc: 'เก็บข้อมูลชั่วคราวที่กำลังใช้งาน ช่วยให้เปิดและสลับการทำงานหลายโปรแกรมได้ลื่นไหล'
       },
       {
         title: 'การ์ดจอ (GPU - RTX 5090)',
