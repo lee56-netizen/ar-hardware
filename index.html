@@ -40,20 +40,6 @@
     #info-box p { margin: 0; font-size: 14px; line-height: 1.5; color: #e2e8f0; }
   </style>
   <script>
-    // 1. จัดจุดศูนย์กลางโมเดล .glb ทุกชิ้นให้อยู่ตรง (0, 0, 0) อัตโนมัติ แก้ปัญหา RTX 5090 เยื้องข้าง/หมุนเหวี่ยง
-    AFRAME.registerComponent('center-model', {
-      init: function () {
-        this.el.addEventListener('model-loaded', () => {
-          const mesh = this.el.getObject3D('mesh');
-          if (!mesh) return;
-          const box = new THREE.Box3().setFromObject(mesh);
-          const center = box.getCenter(new THREE.Vector3());
-          mesh.position.sub(center);
-        });
-      }
-    });
-
-    // 2. ระบบหมุน 360 องศาแบบอิสระทุกทิศทางด้วย Quaternion (ไม่มีอาการแกนล็อก)
     AFRAME.registerComponent('free-rotate', {
       schema: { speed: { default: 0.012 } },
       init: function () {
@@ -87,7 +73,6 @@
           this.prevX = pt.x;
           this.prevY = pt.y;
 
-          // หมุนรอบแกนตั้งและแกนนอนแบบอิสระ 360 องศา
           this.el.object3D.rotateOnWorldAxis(this.axisY, dx * this.data.speed);
           this.el.object3D.rotateOnWorldAxis(this.axisX, dy * this.data.speed);
         };
@@ -116,7 +101,7 @@
   </div>
 
   <a-scene
-    mindar-image="imageTargetSrc: ./targets/targets.mind; filterMinCF: 0.0005; filterBeta: 0.005; warmupTolerance: 2; missTolerance: 25;"
+    mindar-image="imageTargetSrc: ./targets/targets.mind; filterMinCF: 0.001; filterBeta: 0.01; warmupTolerance: 2; missTolerance: 25;"
     color-space="sRGB"
     renderer="colorManagement: true, physicallyCorrectLights"
     vr-mode-ui="enabled: false"
@@ -135,43 +120,43 @@
 
     <!-- 0: CPU -->
     <a-entity id="target-0" mindar-image-target="targetIndex: 0">
-      <a-entity position="0 0 0.1" free-rotate>
-        <a-gltf-model src="#model-0" scale="0.5 0.5 0.5" center-model></a-gltf-model>
+      <a-entity position="0 0 0.08" free-rotate>
+        <a-gltf-model src="#model-0" position="0 0 0" scale="0.5 0.5 0.5" rotation="0 0 0"></a-gltf-model>
       </a-entity>
     </a-entity>
 
     <!-- 1: Motherboard -->
     <a-entity id="target-1" mindar-image-target="targetIndex: 1">
-      <a-entity position="0 0 0.1" free-rotate>
-        <a-gltf-model src="#model-1" scale="0.15 0.15 0.15" center-model></a-gltf-model>
+      <a-entity position="0 0 0.08" free-rotate>
+        <a-gltf-model src="#model-1" position="0 0 0" scale="0.15 0.15 0.15" rotation="0 0 0"></a-gltf-model>
       </a-entity>
     </a-entity>
 
     <!-- 2: PSU -->
     <a-entity id="target-2" mindar-image-target="targetIndex: 2">
-      <a-entity position="0 0 0.1" free-rotate>
-        <a-gltf-model src="#model-2" scale="6.5 6.5 6.5" center-model></a-gltf-model>
+      <a-entity position="0 0 0.08" free-rotate>
+        <a-gltf-model src="#model-2" position="0 0 0" scale="6.5 6.5 6.5" rotation="0 0 0"></a-gltf-model>
       </a-entity>
     </a-entity>
 
     <!-- 3: RAM -->
     <a-entity id="target-3" mindar-image-target="targetIndex: 3">
-      <a-entity position="0 0 0.1" free-rotate>
-        <a-gltf-model src="#model-3" scale="0.75 0.75 0.75" center-model></a-gltf-model>
+      <a-entity position="0 0 0.08" free-rotate>
+        <a-gltf-model src="#model-3" position="0 0 0" scale="0.75 0.75 0.75" rotation="0 0 0"></a-gltf-model>
       </a-entity>
     </a-entity>
 
     <!-- 4: RTX 5090 -->
     <a-entity id="target-4" mindar-image-target="targetIndex: 4">
-      <a-entity position="0 0 0.1" free-rotate>
-        <a-gltf-model src="#model-4" scale="0.035 0.035 0.035" center-model></a-gltf-model>
+      <a-entity position="0 0 0.08" free-rotate>
+        <a-gltf-model src="#model-4" position="0 -0.05 0" scale="0.035 0.035 0.035" rotation="0 0 0"></a-gltf-model>
       </a-entity>
     </a-entity>
 
     <!-- 5: SSD -->
     <a-entity id="target-5" mindar-image-target="targetIndex: 5">
-      <a-entity position="0 0 0.1" free-rotate>
-        <a-gltf-model src="#model-5" scale="0.3 0.3 0.3" center-model></a-gltf-model>
+      <a-entity position="0 0 0.08" free-rotate>
+        <a-gltf-model src="#model-5" position="0 0 0" scale="0.3 0.3 0.3" rotation="0 0 0"></a-gltf-model>
       </a-entity>
     </a-entity>
   </a-scene>
