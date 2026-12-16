@@ -17,22 +17,52 @@
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
+      background: #0f172a;
     }
     .a-enter-vr, .a-enter-ar, .a-orientation-modal, .a-dialog {
       display: none !important;
       visibility: hidden !important;
     }
+    .top-pill {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13.5px;
+      z-index: 20;
+      pointer-events: none;
+      max-width: 90%;
+      text-align: center;
+      line-height: 1.4;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
     #scan-hint {
-      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.85); color: #f8fafc; padding: 8px 14px;
-      border-radius: 20px; font-size: 13px; z-index: 10; pointer-events: none;
-      max-width: 92%; text-align: center; line-height: 1.4;
+      background: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    #rotate-note {
+      display: none;
+      background: rgba(2, 132, 199, 0.92);
+      color: #ffffff;
+      border: 1px solid rgba(125, 211, 252, 0.6);
     }
     #info-box {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.92); color: #ffffff; padding: 16px 20px;
-      border-radius: 14px; width: 88%; max-width: 440px; z-index: 10;
-      display: none; border: 1px solid rgba(56, 189, 248, 0.45);
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      padding: 16px 20px;
+      border-radius: 14px;
+      width: 88%;
+      max-width: 440px;
+      z-index: 20;
+      display: none;
+      border: 1px solid rgba(56, 189, 248, 0.45);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
       pointer-events: none;
     }
@@ -93,7 +123,8 @@
   </script>
 </head>
 <body>
-  <div id="scan-hint">ส่องกล้องไปที่ภาพชิ้นส่วนฮาร์ดแวร์ • หมายเหตุ: ใช้นิ้วลากหมุนดูโมเดลได้ทุกมุม</div>
+  <div id="scan-hint" class="top-pill">ส่องกล้องไปที่ภาพชิ้นส่วนฮาร์ดแวร์</div>
+  <div id="rotate-note" class="top-pill">หมายเหตุ: ใช้นิ้วลากหมุนดูโมเดลได้ทุกมุม</div>
 
   <div id="info-box">
     <h3 id="part-title">ชื่ออุปกรณ์</h3>
@@ -101,137 +132,134 @@
   </div>
 
   <a-scene
-    mindar-image="imageTargetSrc: ./targets/targets.mind; filterMinCF: 0.001; filterBeta: 0.01; warmupTolerance: 2; missTolerance: 25;"
+    mindar-image="imageTargetSrc: ./targets/targets.mind; maxTrack: 1; filterMinCF: 0.001; filterBeta: 0.01; warmupTolerance: 2; missTolerance: 25;"
     color-space="sRGB"
     renderer="colorManagement: true, physicallyCorrectLights"
     vr-mode-ui="enabled: false"
     device-orientation-permission-ui="enabled: false">
 
-    <a-assets>
-      <a-asset-item id="model-0" src="./models/pc_case.glb"></a-asset-item>
-      <a-asset-item id="model-1" src="./models/cpu_cooler.glb"></a-asset-item>
-      <a-asset-item id="model-2" src="./models/case_fan.glb"></a-asset-item>
-      <a-asset-item id="model-3" src="./models/hdd.glb"></a-asset-item>
-      <a-asset-item id="model-4" src="./models/ram.glb"></a-asset-item>
-      <a-asset-item id="model-5" src="./models/cpu.glb"></a-asset-item>
-      <a-asset-item id="model-6" src="./models/motherboard.glb"></a-asset-item>
-      <a-asset-item id="model-7" src="./models/psu.glb"></a-asset-item>
-      <a-asset-item id="model-8" src="./models/rtx5090.glb"></a-asset-item>
-      <a-asset-item id="model-9" src="./models/ssd.glb"></a-asset-item>
-    </a-assets>
-
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
-    <!-- 0: PC Case (ขยายให้ใหญ่ขึ้น) -->
+    <!-- 0: PC Case -->
     <a-entity id="target-0" mindar-image-target="targetIndex: 0">
-      <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-0" position="0 0 0" scale="1.1 1.1 1.1" rotation="0 0 0"></a-gltf-model>
-      </a-entity>
+      <a-entity id="holder-0" position="0 0 0.08" free-rotate></a-entity>
     </a-entity>
 
-    <!-- 1: CPU Cooler (ลดขนาดลงให้พอดี) -->
+    <!-- 1: CPU Cooler -->
     <a-entity id="target-1" mindar-image-target="targetIndex: 1">
-      <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-1" position="0 0 0" scale="0.12 0.12 0.12" rotation="0 0 0"></a-gltf-model>
-      </a-entity>
+      <a-entity id="holder-1" position="0 0 0.08" free-rotate></a-entity>
     </a-entity>
 
-    <!-- 2: Case Fan (ลดขนาดลงให้พอดี) -->
+    <!-- 2: Case Fan -->
     <a-entity id="target-2" mindar-image-target="targetIndex: 2">
-      <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-2" position="0 0 0" scale="0.15 0.15 0.15" rotation="0 0 0"></a-gltf-model>
-      </a-entity>
+      <a-entity id="holder-2" position="0 0 0.08" free-rotate></a-entity>
     </a-entity>
 
     <!-- 3: HDD -->
     <a-entity id="target-3" mindar-image-target="targetIndex: 3">
-      <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-3" position="0 0 0" scale="0.5 0.5 0.5" rotation="0 0 0"></a-gltf-model>
-      </a-entity>
+      <a-entity id="holder-3" position="0 0 0.08" free-rotate></a-entity>
     </a-entity>
 
-    <!-- 4: RAM (ปรับตำแหน่งจุดหมุนและขนาดไม่ให้เหวี่ยงเป็นลูกโลก) -->
+    <!-- 4: RAM -->
     <a-entity id="target-4" mindar-image-target="targetIndex: 4">
-      <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-4" position="0 -0.05 0" scale="0.45 0.45 0.45" rotation="0 0 0"></a-gltf-model>
-      </a-entity>
+      <a-entity id="holder-4" position="0 0 0.08" free-rotate></a-entity>
     </a-entity>
 
     <!-- 5: CPU -->
     <a-entity id="target-5" mindar-image-target="targetIndex: 5">
-      <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-5" position="0 0 0" scale="0.5 0.5 0.5" rotation="0 0 0"></a-gltf-model>
-      </a-entity>
+      <a-entity id="holder-5" position="0 0 0.08" free-rotate></a-entity>
     </a-entity>
 
     <!-- 6: Motherboard -->
     <a-entity id="target-6" mindar-image-target="targetIndex: 6">
-      <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-6" position="0 0 0" scale="0.15 0.15 0.15" rotation="0 0 0"></a-gltf-model>
-      </a-entity>
+      <a-entity id="holder-6" position="0 0 0.08" free-rotate></a-entity>
     </a-entity>
 
     <!-- 7: PSU -->
     <a-entity id="target-7" mindar-image-target="targetIndex: 7">
-      <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-7" position="0 0 0" scale="6.5 6.5 6.5" rotation="0 0 0"></a-gltf-model>
-      </a-entity>
+      <a-entity id="holder-7" position="0 0 0.08" free-rotate></a-entity>
     </a-entity>
 
     <!-- 8: RTX 5090 -->
     <a-entity id="target-8" mindar-image-target="targetIndex: 8">
-      <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-8" position="0 -0.05 0" scale="0.035 0.035 0.035" rotation="0 0 0"></a-gltf-model>
-      </a-entity>
+      <a-entity id="holder-8" position="0 0 0.08" free-rotate></a-entity>
     </a-entity>
 
     <!-- 9: SSD -->
     <a-entity id="target-9" mindar-image-target="targetIndex: 9">
-      <a-entity position="0 0 0.08" free-rotate>
-        <a-gltf-model src="#model-9" position="0 0 0" scale="0.3 0.3 0.3" rotation="0 0 0"></a-gltf-model>
-      </a-entity>
+      <a-entity id="holder-9" position="0 0 0.08" free-rotate></a-entity>
     </a-entity>
   </a-scene>
 
   <script>
     const hardwareData = [
       {
+        src: './models/pc_case.glb',
+        pos: '0 0 0',
+        scale: '1.1 1.1 1.1',
         title: 'เคสคอมพิวเตอร์ (PC Case)',
         desc: 'โครงสร้างตัวเครื่องที่ช่วยปกป้องและจัดระเบียบการติดตั้งอุปกรณ์ฮาร์ดแวร์ภายใน'
       },
       {
+        src: './models/cpu_cooler.glb',
+        pos: '0 0 0',
+        scale: '0.12 0.12 0.12',
         title: 'ชุดระบายความร้อนซีพียู (CPU Cooler)',
         desc: 'ช่วยถ่ายเทความร้อนออกจากซีพียูเพื่อรักษาอุณหภูมิให้ทำงานได้อย่างเสถียร'
       },
       {
+        src: './models/case_fan.glb',
+        pos: '0 0 0',
+        scale: '0.15 0.15 0.15',
         title: 'พัดลมเคส (Case Fan)',
         desc: 'ช่วยหมุนเวียนอากาศ ดึงลมเย็นเข้าและระบายลมร้อนออกจากตัวเครื่อง'
       },
       {
+        src: './models/hdd.glb',
+        pos: '0 0 0',
+        scale: '0.5 0.5 0.5',
         title: 'ฮาร์ดดิสก์ (HDD)',
         desc: 'สื่อบันทึกข้อมูลความจุสูงแบบจานแม่เหล็ก เหมาะสำหรับเก็บไฟล์และข้อมูลขนาดใหญ่'
       },
       {
+        src: './models/ram.glb',
+        pos: '0 -0.05 0',
+        scale: '0.45 0.45 0.45',
         title: 'หน่วยความจำหลัก (RAM)',
         desc: 'เก็บข้อมูลชั่วคราวที่กำลังใช้งาน ช่วยให้เปิดและสลับการทำงานหลายโปรแกรมได้ลื่นไหล'
       },
       {
+        src: './models/cpu.glb',
+        pos: '0 0 0',
+        scale: '0.5 0.5 0.5',
         title: 'หน่วยประมวลผลกลาง (CPU)',
         desc: 'ทำหน้าที่ประมวลผลคำสั่งและควบคุมการทำงานหลักของระบบคอมพิวเตอร์'
       },
       {
+        src: './models/motherboard.glb',
+        pos: '0 0 0',
+        scale: '0.15 0.15 0.15',
         title: 'เมนบอร์ด (Motherboard)',
         desc: 'แผงวงจรหลักที่เป็นศูนย์กลางเชื่อมต่อและสื่อสารระหว่างอุปกรณ์ฮาร์ดแวร์ทั้งหมด'
       },
       {
+        src: './models/psu.glb',
+        pos: '0 0 0',
+        scale: '6.5 6.5 6.5',
         title: 'พาวเวอร์ซัพพลาย (PSU)',
         desc: 'ทำหน้าที่แปลงและจ่ายกระแสไฟฟ้าให้เหมาะสมกับอุปกรณ์แต่ละชิ้นภายในเครื่อง'
       },
       {
+        src: './models/rtx5090.glb',
+        pos: '0 -0.05 0',
+        scale: '0.035 0.035 0.035',
         title: 'การ์ดจอ (GPU - RTX 5090)',
         desc: 'ประมวลผลกราฟิก 3 มิติ ภาพเคลื่อนไหว และงานคำนวณด้าน AI ประสิทธิภาพสูง'
       },
       {
+        src: './models/ssd.glb',
+        pos: '0 0 0',
+        scale: '0.3 0.3 0.3',
         title: 'หน่วยความจำสำรอง (SSD)',
         desc: 'เก็บข้อมูลระบบปฏิบัติการ ไฟล์ และโปรแกรม โดยอ่านเขียนข้อมูลได้รวดเร็ว'
       }
@@ -239,23 +267,48 @@
 
     const infoBox = document.getElementById('info-box');
     const scanHint = document.getElementById('scan-hint');
+    const rotateNote = document.getElementById('rotate-note');
     const partTitle = document.getElementById('part-title');
     const partDesc = document.getElementById('part-desc');
 
+    let activeTargetIndex = null;
+
     hardwareData.forEach((item, index) => {
       const targetEl = document.getElementById(`target-${index}`);
-      if (!targetEl) return;
+      const holderEl = document.getElementById(`holder-${index}`);
+      if (!targetEl || !holderEl) return;
 
       targetEl.addEventListener('targetFound', () => {
+        activeTargetIndex = index;
+
+        if (!holderEl.querySelector('a-gltf-model')) {
+          const modelEl = document.createElement('a-gltf-model');
+          modelEl.setAttribute('src', item.src);
+          modelEl.setAttribute('position', item.pos);
+          modelEl.setAttribute('scale', item.scale);
+          modelEl.setAttribute('rotation', '0 0 0');
+          holderEl.appendChild(modelEl);
+        }
+
         partTitle.textContent = item.title;
         partDesc.textContent = item.desc;
         infoBox.style.display = 'block';
         scanHint.style.display = 'none';
+        rotateNote.style.display = 'block';
       });
 
       targetEl.addEventListener('targetLost', () => {
-        infoBox.style.display = 'none';
-        scanHint.style.display = 'block';
+        const modelEl = holderEl.querySelector('a-gltf-model');
+        if (modelEl) {
+          modelEl.remove();
+        }
+
+        if (activeTargetIndex === index) {
+          activeTargetIndex = null;
+          infoBox.style.display = 'none';
+          rotateNote.style.display = 'none';
+          scanHint.style.display = 'block';
+        }
       });
     });
   </script>
