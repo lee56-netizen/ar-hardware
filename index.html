@@ -132,7 +132,7 @@
   </div>
 
   <a-scene
-    mindar-image="imageTargetSrc: ./targets/targets.mind; maxTrack: 1; filterMinCF: 0.001; filterBeta: 0.01; warmupTolerance: 2; missTolerance: 25;"
+    mindar-image="imageTargetSrc: ./targets/targets.mind; maxTrack: 1; filterMinCF: 0.001; filterBeta: 0.01; warmupTolerance: 3; missTolerance: 4;"
     color-space="sRGB"
     renderer="colorManagement: true, physicallyCorrectLights"
     vr-mode-ui="enabled: false"
@@ -142,124 +142,114 @@
 
     <!-- 0: PC Case -->
     <a-entity id="target-0" mindar-image-target="targetIndex: 0">
-      <a-entity id="holder-0" position="0 0 0.08" free-rotate></a-entity>
+      <a-entity id="holder-0" position="0 0 0.08" visible="false" free-rotate>
+        <a-gltf-model src="./models/pc_case.glb" position="0 0 0" scale="1.1 1.1 1.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
     </a-entity>
 
     <!-- 1: CPU Cooler -->
     <a-entity id="target-1" mindar-image-target="targetIndex: 1">
-      <a-entity id="holder-1" position="0 0 0.08" free-rotate></a-entity>
+      <a-entity id="holder-1" position="0 0 0.08" visible="false" free-rotate>
+        <a-gltf-model src="./models/cpu_cooler.glb" position="0 0 0" scale="0.12 0.12 0.12" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
     </a-entity>
 
     <!-- 2: Case Fan -->
     <a-entity id="target-2" mindar-image-target="targetIndex: 2">
-      <a-entity id="holder-2" position="0 0 0.08" free-rotate></a-entity>
+      <a-entity id="holder-2" position="0 0 0.08" visible="false" free-rotate>
+        <a-gltf-model src="./models/case_fan.glb" position="0 0 0" scale="0.15 0.15 0.15" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
     </a-entity>
 
     <!-- 3: HDD -->
     <a-entity id="target-3" mindar-image-target="targetIndex: 3">
-      <a-entity id="holder-3" position="0 0 0.08" free-rotate></a-entity>
+      <a-entity id="holder-3" position="0 0 0.08" visible="false" free-rotate>
+        <a-gltf-model src="./models/hdd.glb" position="0 0 0" scale="0.5 0.5 0.5" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
     </a-entity>
 
-    <!-- 4: RAM -->
+    <!-- 4: RAM (ลดขนาดลงไม่ให้ใหญ่บังจอ) -->
     <a-entity id="target-4" mindar-image-target="targetIndex: 4">
-      <a-entity id="holder-4" position="0 0 0.08" free-rotate></a-entity>
+      <a-entity id="holder-4" position="0 0 0.08" visible="false" free-rotate>
+        <a-gltf-model src="./models/ram.glb" position="0 0 0" scale="0.08 0.08 0.08" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
     </a-entity>
 
     <!-- 5: CPU -->
     <a-entity id="target-5" mindar-image-target="targetIndex: 5">
-      <a-entity id="holder-5" position="0 0 0.08" free-rotate></a-entity>
+      <a-entity id="holder-5" position="0 0 0.08" visible="false" free-rotate>
+        <a-gltf-model src="./models/cpu.glb" position="0 0 0" scale="0.5 0.5 0.5" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
     </a-entity>
 
     <!-- 6: Motherboard -->
     <a-entity id="target-6" mindar-image-target="targetIndex: 6">
-      <a-entity id="holder-6" position="0 0 0.08" free-rotate></a-entity>
+      <a-entity id="holder-6" position="0 0 0.08" visible="false" free-rotate>
+        <a-gltf-model src="./models/motherboard.glb" position="0 0 0" scale="0.15 0.15 0.15" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
     </a-entity>
 
     <!-- 7: PSU -->
     <a-entity id="target-7" mindar-image-target="targetIndex: 7">
-      <a-entity id="holder-7" position="0 0 0.08" free-rotate></a-entity>
+      <a-entity id="holder-7" position="0 0 0.08" visible="false" free-rotate>
+        <a-gltf-model src="./models/psu.glb" position="0 0 0" scale="6.5 6.5 6.5" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
     </a-entity>
 
     <!-- 8: RTX 5090 -->
     <a-entity id="target-8" mindar-image-target="targetIndex: 8">
-      <a-entity id="holder-8" position="0 0 0.08" free-rotate></a-entity>
+      <a-entity id="holder-8" position="0 0 0.08" visible="false" free-rotate>
+        <a-gltf-model src="./models/rtx5090.glb" position="0 -0.05 0" scale="0.035 0.035 0.035" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
     </a-entity>
 
     <!-- 9: SSD -->
     <a-entity id="target-9" mindar-image-target="targetIndex: 9">
-      <a-entity id="holder-9" position="0 0 0.08" free-rotate></a-entity>
+      <a-entity id="holder-9" position="0 0 0.08" visible="false" free-rotate>
+        <a-gltf-model src="./models/ssd.glb" position="0 0 0" scale="0.3 0.3 0.3" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
     </a-entity>
   </a-scene>
 
   <script>
     const hardwareData = [
       {
-        src: './models/pc_case.glb',
-        pos: '0 0 0',
-        scale: '1.1 1.1 1.1',
         title: 'เคสคอมพิวเตอร์ (PC Case)',
         desc: 'โครงสร้างตัวเครื่องที่ช่วยปกป้องและจัดระเบียบการติดตั้งอุปกรณ์ฮาร์ดแวร์ภายใน'
       },
       {
-        src: './models/cpu_cooler.glb',
-        pos: '0 0 0',
-        scale: '0.12 0.12 0.12',
         title: 'ชุดระบายความร้อนซีพียู (CPU Cooler)',
         desc: 'ช่วยถ่ายเทความร้อนออกจากซีพียูเพื่อรักษาอุณหภูมิให้ทำงานได้อย่างเสถียร'
       },
       {
-        src: './models/case_fan.glb',
-        pos: '0 0 0',
-        scale: '0.15 0.15 0.15',
         title: 'พัดลมเคส (Case Fan)',
         desc: 'ช่วยหมุนเวียนอากาศ ดึงลมเย็นเข้าและระบายลมร้อนออกจากตัวเครื่อง'
       },
       {
-        src: './models/hdd.glb',
-        pos: '0 0 0',
-        scale: '0.5 0.5 0.5',
         title: 'ฮาร์ดดิสก์ (HDD)',
         desc: 'สื่อบันทึกข้อมูลความจุสูงแบบจานแม่เหล็ก เหมาะสำหรับเก็บไฟล์และข้อมูลขนาดใหญ่'
       },
       {
-        src: './models/ram.glb',
-        pos: '0 -0.05 0',
-        scale: '0.45 0.45 0.45',
         title: 'หน่วยความจำหลัก (RAM)',
         desc: 'เก็บข้อมูลชั่วคราวที่กำลังใช้งาน ช่วยให้เปิดและสลับการทำงานหลายโปรแกรมได้ลื่นไหล'
       },
       {
-        src: './models/cpu.glb',
-        pos: '0 0 0',
-        scale: '0.5 0.5 0.5',
         title: 'หน่วยประมวลผลกลาง (CPU)',
         desc: 'ทำหน้าที่ประมวลผลคำสั่งและควบคุมการทำงานหลักของระบบคอมพิวเตอร์'
       },
       {
-        src: './models/motherboard.glb',
-        pos: '0 0 0',
-        scale: '0.15 0.15 0.15',
         title: 'เมนบอร์ด (Motherboard)',
         desc: 'แผงวงจรหลักที่เป็นศูนย์กลางเชื่อมต่อและสื่อสารระหว่างอุปกรณ์ฮาร์ดแวร์ทั้งหมด'
       },
       {
-        src: './models/psu.glb',
-        pos: '0 0 0',
-        scale: '6.5 6.5 6.5',
         title: 'พาวเวอร์ซัพพลาย (PSU)',
         desc: 'ทำหน้าที่แปลงและจ่ายกระแสไฟฟ้าให้เหมาะสมกับอุปกรณ์แต่ละชิ้นภายในเครื่อง'
       },
       {
-        src: './models/rtx5090.glb',
-        pos: '0 -0.05 0',
-        scale: '0.035 0.035 0.035',
         title: 'การ์ดจอ (GPU - RTX 5090)',
         desc: 'ประมวลผลกราฟิก 3 มิติ ภาพเคลื่อนไหว และงานคำนวณด้าน AI ประสิทธิภาพสูง'
       },
       {
-        src: './models/ssd.glb',
-        pos: '0 0 0',
-        scale: '0.3 0.3 0.3',
         title: 'หน่วยความจำสำรอง (SSD)',
         desc: 'เก็บข้อมูลระบบปฏิบัติการ ไฟล์ และโปรแกรม โดยอ่านเขียนข้อมูลได้รวดเร็ว'
       }
@@ -273,22 +263,24 @@
 
     let activeTargetIndex = null;
 
+    function hideAllHolders() {
+      hardwareData.forEach((_, idx) => {
+        const h = document.getElementById(`holder-${idx}`);
+        if (h) {
+          h.setAttribute('visible', 'false');
+        }
+      });
+    }
+
     hardwareData.forEach((item, index) => {
       const targetEl = document.getElementById(`target-${index}`);
       const holderEl = document.getElementById(`holder-${index}`);
       if (!targetEl || !holderEl) return;
 
       targetEl.addEventListener('targetFound', () => {
+        hideAllHolders();
         activeTargetIndex = index;
-
-        if (!holderEl.querySelector('a-gltf-model')) {
-          const modelEl = document.createElement('a-gltf-model');
-          modelEl.setAttribute('src', item.src);
-          modelEl.setAttribute('position', item.pos);
-          modelEl.setAttribute('scale', item.scale);
-          modelEl.setAttribute('rotation', '0 0 0');
-          holderEl.appendChild(modelEl);
-        }
+        holderEl.setAttribute('visible', 'true');
 
         partTitle.textContent = item.title;
         partDesc.textContent = item.desc;
@@ -298,10 +290,7 @@
       });
 
       targetEl.addEventListener('targetLost', () => {
-        const modelEl = holderEl.querySelector('a-gltf-model');
-        if (modelEl) {
-          modelEl.remove();
-        }
+        holderEl.setAttribute('visible', 'false');
 
         if (activeTargetIndex === index) {
           activeTargetIndex = null;
