@@ -148,6 +148,46 @@
         });
       }
     });
+
+    /* ทำให้โมเดลเคลื่อนตามภาพ target อย่างนุ่มนวล ลดอาการสั่น
+       strength: เลขน้อย = นิ่งขึ้นแต่ตามช้าลง, เลขมาก = ตามเร็วแต่สั่นมากขึ้น */
+    AFRAME.registerComponent('smooth-follow', {
+      schema: { target: { type: 'selector' }, strength: { default: 10 } },
+      init: function () {
+        this.tp = new THREE.Vector3();
+        this.tq = new THREE.Quaternion();
+        this.ts = new THREE.Vector3();
+        this.p = new THREE.Vector3();
+        this.q = new THREE.Quaternion();
+        this.s = new THREE.Vector3(1, 1, 1);
+        this.hasPose = false;
+      },
+      tick: function (time, dt) {
+        const t = this.data.target && this.data.target.object3D;
+        const o = this.el.object3D;
+        if (!t || !t.visible) {
+          this.hasPose = false;
+          o.visible = false;
+          return;
+        }
+        t.matrix.decompose(this.tp, this.tq, this.ts);
+        if (!this.hasPose) {
+          this.p.copy(this.tp);
+          this.q.copy(this.tq);
+          this.s.copy(this.ts);
+          this.hasPose = true;
+        } else {
+          const a = 1 - Math.exp(-this.data.strength * Math.min(dt || 16, 100) / 1000);
+          this.p.lerp(this.tp, a);
+          this.q.slerp(this.tq, a);
+          this.s.lerp(this.ts, a);
+        }
+        o.position.copy(this.p);
+        o.quaternion.copy(this.q);
+        o.scale.copy(this.s);
+        o.visible = true;
+      }
+    });
   </script>
 </head>
 <body>
@@ -175,70 +215,80 @@
     <!-- ลำดับ index ต้องตรงกับลำดับภาพตอนคอมไพล์ targets.mind -->
 
     <!-- 0: PC Case -->
-    <a-entity id="target-0" mindar-image-target="targetIndex: 0">
+    <a-entity id="target-0" mindar-image-target="targetIndex: 0"></a-entity>
+    <a-entity id="root-0" smooth-follow="target: #target-0; strength: 10">
       <a-entity id="holder-0" position="0 0 0.08" visible="false" free-rotate>
         <a-entity id="model-0" data-src="./models/pc_case.glb" fit-model="size: 0.9"></a-entity>
       </a-entity>
     </a-entity>
 
     <!-- 1: CPU Cooler -->
-    <a-entity id="target-1" mindar-image-target="targetIndex: 1">
+    <a-entity id="target-1" mindar-image-target="targetIndex: 1"></a-entity>
+    <a-entity id="root-1" smooth-follow="target: #target-1; strength: 10">
       <a-entity id="holder-1" position="0 0 0.08" visible="false" free-rotate>
         <a-entity id="model-1" data-src="./models/cpu_cooler.glb" fit-model="size: 0.7"></a-entity>
       </a-entity>
     </a-entity>
 
     <!-- 2: Case Fan -->
-    <a-entity id="target-2" mindar-image-target="targetIndex: 2">
+    <a-entity id="target-2" mindar-image-target="targetIndex: 2"></a-entity>
+    <a-entity id="root-2" smooth-follow="target: #target-2; strength: 10">
       <a-entity id="holder-2" position="0 0 0.08" visible="false" free-rotate>
         <a-entity id="model-2" data-src="./models/case_fan.glb" fit-model="size: 0.7"></a-entity>
       </a-entity>
     </a-entity>
 
     <!-- 3: HDD -->
-    <a-entity id="target-3" mindar-image-target="targetIndex: 3">
+    <a-entity id="target-3" mindar-image-target="targetIndex: 3"></a-entity>
+    <a-entity id="root-3" smooth-follow="target: #target-3; strength: 10">
       <a-entity id="holder-3" position="0 0 0.08" visible="false" free-rotate>
-        <a-entity id="model-3" data-src="./models/hdd.glb" fit-model="size: 0.9"></a-entity>
+        <a-entity id="model-3" data-src="./models/hdd.glb" fit-model="size: 1.3"></a-entity>
       </a-entity>
     </a-entity>
 
     <!-- 4: RAM -->
-    <a-entity id="target-4" mindar-image-target="targetIndex: 4">
+    <a-entity id="target-4" mindar-image-target="targetIndex: 4"></a-entity>
+    <a-entity id="root-4" smooth-follow="target: #target-4; strength: 10">
       <a-entity id="holder-4" position="0 0 0.08" visible="false" free-rotate>
         <a-entity id="model-4" data-src="./models/ram.glb" fit-model="size: 0.8"></a-entity>
       </a-entity>
     </a-entity>
 
     <!-- 5: CPU -->
-    <a-entity id="target-5" mindar-image-target="targetIndex: 5">
+    <a-entity id="target-5" mindar-image-target="targetIndex: 5"></a-entity>
+    <a-entity id="root-5" smooth-follow="target: #target-5; strength: 10">
       <a-entity id="holder-5" position="0 0 0.08" visible="false" free-rotate>
         <a-entity id="model-5" data-src="./models/cpu.glb" fit-model="size: 0.6"></a-entity>
       </a-entity>
     </a-entity>
 
     <!-- 6: Motherboard -->
-    <a-entity id="target-6" mindar-image-target="targetIndex: 6">
+    <a-entity id="target-6" mindar-image-target="targetIndex: 6"></a-entity>
+    <a-entity id="root-6" smooth-follow="target: #target-6; strength: 10">
       <a-entity id="holder-6" position="0 0 0.08" visible="false" free-rotate>
         <a-entity id="model-6" data-src="./models/motherboard.glb" fit-model="size: 1.0"></a-entity>
       </a-entity>
     </a-entity>
 
     <!-- 7: PSU -->
-    <a-entity id="target-7" mindar-image-target="targetIndex: 7">
+    <a-entity id="target-7" mindar-image-target="targetIndex: 7"></a-entity>
+    <a-entity id="root-7" smooth-follow="target: #target-7; strength: 10">
       <a-entity id="holder-7" position="0 0 0.08" visible="false" free-rotate>
         <a-entity id="model-7" data-src="./models/psu.glb" fit-model="size: 0.7"></a-entity>
       </a-entity>
     </a-entity>
 
     <!-- 8: RTX 5090 -->
-    <a-entity id="target-8" mindar-image-target="targetIndex: 8">
+    <a-entity id="target-8" mindar-image-target="targetIndex: 8"></a-entity>
+    <a-entity id="root-8" smooth-follow="target: #target-8; strength: 10">
       <a-entity id="holder-8" position="0 0 0.08" visible="false" free-rotate>
         <a-entity id="model-8" data-src="./models/rtx5090.glb" fit-model="size: 0.9"></a-entity>
       </a-entity>
     </a-entity>
 
     <!-- 9: SSD -->
-    <a-entity id="target-9" mindar-image-target="targetIndex: 9">
+    <a-entity id="target-9" mindar-image-target="targetIndex: 9"></a-entity>
+    <a-entity id="root-9" smooth-follow="target: #target-9; strength: 10">
       <a-entity id="holder-9" position="0 0 0.08" visible="false" free-rotate>
         <a-entity id="model-9" data-src="./models/ssd.glb" fit-model="size: 0.75"></a-entity>
       </a-entity>
@@ -299,7 +349,25 @@
 
     let activeTargetIndex = null;
 
-    sceneEl.addEventListener('arReady', () => console.log('MindAR พร้อมใช้งาน'));
+    // ดาวน์โหลดไฟล์โมเดลรอไว้เบื้องหลัง (เก็บลงแคชของเบราว์เซอร์) ให้ตอนสแกนไม่ต้องรอโหลด
+    async function preloadModels() {
+      const els = Array.from(document.querySelectorAll('[data-src]'));
+      for (const el of els) {
+        try {
+          const res = await fetch(el.dataset.src, { priority: 'low' });
+          await res.arrayBuffer();
+        } catch (e) { /* ข้ามไฟล์ที่โหลดไม่ได้ */ }
+      }
+    }
+
+    sceneEl.addEventListener('arReady', () => {
+      console.log('MindAR พร้อมใช้งาน');
+      try {
+        // ลดความละเอียดการเรนเดอร์บนมือถือจอคมๆ ให้ลื่นขึ้น
+        sceneEl.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      } catch (e) { /* ใช้ค่าเดิมต่อไป */ }
+      setTimeout(preloadModels, 1500);
+    });
     sceneEl.addEventListener('arError', () => {
       scanHint.style.display = 'block';
       scanHint.textContent = 'เปิดกล้องไม่ได้ ตรวจสอบสิทธิ์กล้อง, HTTPS และไฟล์ targets.mind';
