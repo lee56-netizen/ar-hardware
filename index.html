@@ -160,7 +160,7 @@
   </div>
 
   <a-scene
-    mindar-image="imageTargetSrc: ./targets/targets.mind; maxTrack: 1; filterMinCF: 0.001; filterBeta: 1000; warmupTolerance: 5; missTolerance: 8; uiLoading: yes; uiScanning: no; uiError: yes;"
+    mindar-image="imageTargetSrc: ./targets/targets.mind; maxTrack: 1; filterMinCF: 0.0001; filterBeta: 1000; warmupTolerance: 5; missTolerance: 8; uiLoading: yes; uiScanning: no; uiError: yes;"
     color-space="sRGB"
     renderer="antialias: false; alpha: true; powerPreference: high-performance"
     gltf-model="dracoDecoderPath: https://www.gstatic.com/draco/versioned/decoders/1.5.6/"
@@ -198,7 +198,7 @@
     <!-- 3: HDD -->
     <a-entity id="target-3" mindar-image-target="targetIndex: 3">
       <a-entity id="holder-3" position="0 0 0.08" visible="false" free-rotate>
-        <a-entity id="model-3" data-src="./models/hdd.glb" fit-model="size: 0.7"></a-entity>
+        <a-entity id="model-3" data-src="./models/hdd.glb" fit-model="size: 0.9"></a-entity>
       </a-entity>
     </a-entity>
 
@@ -219,7 +219,7 @@
     <!-- 6: Motherboard -->
     <a-entity id="target-6" mindar-image-target="targetIndex: 6">
       <a-entity id="holder-6" position="0 0 0.08" visible="false" free-rotate>
-        <a-entity id="model-6" data-src="./models/motherboard.glb" fit-model="size: 0.85"></a-entity>
+        <a-entity id="model-6" data-src="./models/motherboard.glb" fit-model="size: 1.0"></a-entity>
       </a-entity>
     </a-entity>
 
@@ -240,7 +240,7 @@
     <!-- 9: SSD -->
     <a-entity id="target-9" mindar-image-target="targetIndex: 9">
       <a-entity id="holder-9" position="0 0 0.08" visible="false" free-rotate>
-        <a-entity id="model-9" data-src="./models/ssd.glb" fit-model="size: 0.6"></a-entity>
+        <a-entity id="model-9" data-src="./models/ssd.glb" fit-model="size: 0.75"></a-entity>
       </a-entity>
     </a-entity>
   </a-scene>
