@@ -209,8 +209,8 @@
 
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
-    <a-light type="ambient" intensity="1.2"></a-light>
-    <a-light type="directional" position="1 2 1" intensity="1.5"></a-light>
+    <a-light type="ambient" intensity="0.8"></a-light>
+    <a-light type="directional" position="1 2 1" intensity="1.2"></a-light>
 
     <!-- ลำดับ index ต้องตรงกับลำดับภาพตอนคอมไพล์ targets.mind -->
 
@@ -218,7 +218,7 @@
     <a-entity id="target-0" mindar-image-target="targetIndex: 0"></a-entity>
     <a-entity id="root-0" smooth-follow="target: #target-0; strength: 10">
       <a-entity id="holder-0" position="0 0 0.08" visible="false" free-rotate>
-        <a-entity id="model-0" data-src="./models/pc_case.glb" fit-model="size: 0.9"></a-entity>
+        <a-entity id="model-0" data-src="./models/pc_case.glb" fit-model="size: 0.6"></a-entity>
       </a-entity>
     </a-entity>
 
@@ -349,6 +349,36 @@
 
     let activeTargetIndex = null;
 
+    // สร้างภาพแวดล้อมจำลอง (ท้องฟ้าไล่สี) ให้วัสดุโลหะมีภาพสะท้อน ไม่ดำสนิท
+    function setupEnvironment() {
+      const renderer = sceneEl.renderer;
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+
+      const c = document.createElement('canvas');
+      c.width = 2;
+      c.height = 256;
+      const g = c.getContext('2d');
+      const grad = g.createLinearGradient(0, 0, 0, 256);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.5, '#cfd6e0');
+      grad.addColorStop(1, '#6b7280');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 2, 256);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const sky = new THREE.Mesh(
+        new THREE.SphereGeometry(10, 32, 16),
+        new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide })
+      );
+      envScene.add(sky);
+
+      const rt = pmrem.fromScene(envScene, 0.04);
+      sceneEl.object3D.environment = rt.texture;
+      pmrem.dispose();
+    }
+
     // ดาวน์โหลดไฟล์โมเดลรอไว้เบื้องหลัง (เก็บลงแคชของเบราว์เซอร์) ให้ตอนสแกนไม่ต้องรอโหลด
     async function preloadModels() {
       const els = Array.from(document.querySelectorAll('[data-src]'));
@@ -366,6 +396,11 @@
         // ลดความละเอียดการเรนเดอร์บนมือถือจอคมๆ ให้ลื่นขึ้น
         sceneEl.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       } catch (e) { /* ใช้ค่าเดิมต่อไป */ }
+      try {
+        setupEnvironment();
+      } catch (e) {
+        console.warn('สร้างภาพแวดล้อมไม่สำเร็จ', e);
+      }
       setTimeout(preloadModels, 1500);
     });
     sceneEl.addEventListener('arError', () => {
